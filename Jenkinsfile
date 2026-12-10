@@ -34,6 +34,16 @@ pipeline {
             }
         }
     }
+    
+        stage('SonarQube Analysis') {
+            steps {
+                echo 'Starting SonarQube code analysis...'
+                withSonarQubeEnv('SonarQube-Local') {
+                bat 'mvn sonar:sonar'
+            }
+        }
+    }
+
 
     post {
         success {
